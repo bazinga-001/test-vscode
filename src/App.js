@@ -1,25 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
+import * as React from "react";
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import AllCourses from "./views/AllCourses";
+import EnrolledCourses from "./views/EnrolledCourses";
+import MenuBar from "./src/components/MenuBar";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <MenuBar />
+      <Routes>
+        <Route path="/allcourses" element={<AllCourses />} />
+        <Route path="/enrolled-courses" element={<EnrolledCourses />} />
+      </Routes>
     </div>
   );
 }
-
-export default App;
